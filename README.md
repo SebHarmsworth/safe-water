@@ -21,6 +21,7 @@ You're the skipper. Read the chart, look out over the bow, find the next buoy an
 - ⛵ **100 passages in 10 worlds.** Three gentle ones, then each a bit harder. A new idea gets an easier passage to start you off.
 - 🔴 **Real buoys**, with the colours, shapes and topmarks used in UK waters.
 - 🧭 **Real pilotage.** A wheel, an engine, a compass, a depth sounder, binoculars and a chart.
+- 🔭 **Binoculars you can turn.** Look all round, take a bearing, and find the next mark without swinging the boat.
 - 📝 **Passage notes.** Your draught, the height of tide and which way the stream sets, before you leave and whenever you want them. Add the tide to the charted depth, as a real skipper would.
 - 🌫️ **Real conditions.** Tide, wind, fog, ferries, and nights when a buoy is only a flashing light.
 - ⚓ **Run aground and you'll be told why.** You lose a star, not the boat.
