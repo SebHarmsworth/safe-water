@@ -59,7 +59,7 @@ select,input{font-size:max(16px,1em)}
   <dl class="inst"><div><dt>Heading</dt><dd id="hd"></dd></div><div id="dbox"><dt>Depth</dt><dd id="dp"></dd></div><div><dt>Speed</dt><dd id="sp"></dd></div><div><dt>Tide</dt><dd id="td"></dd></div><div id="wbox"><dt>Wind</dt><dd id="wd"></dd></div></dl>
   <div class="helm"><svg id="wheel" viewBox="-110 -52 220 104" tabindex="0" role="slider" aria-label="Wheel" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"></svg><div class="power" role="group" aria-label="Engine"><button data-p="0">Stop</button><button data-p=".5">Slow</button><button data-p="1">Ahead</button></div></div>
   <div class="more"><div class="row"><button id="again">Start again</button><button id="show">Show me</button></div><details id="book"><summary>What do the buoys and depths mean?</summary><div id="key"></div></details>
-  <h2>Passages</h2><p id="total"></p><div id="worlds"></div><p class="small">Drag the wheel left or right to steer, and let go to straighten up. Tap a buoy on the chart to see what it is. With the binoculars up, drag the view or hold the arrows to look all round. On a keyboard: left and right steer, up and down change speed, B raises the binoculars, Q and E turn them, N shows your passage notes.</p><p class="small">Safe Water is created by <b>Seb Harmsworth</b> at <b>Seagulls Can't Fly</b>. The buoys follow IALA Region A, used in UK waters. The places are made up and time is squeezed, so please don't navigate by them. G098, 1.3.0. © Seb Harmsworth.</p></div>
+  <h2>Passages</h2><p id="total"></p><div id="worlds"></div><p class="small">Drag the wheel left or right to steer, and let go to straighten up. Tap a buoy on the chart to see what it is. With the binoculars up, drag the view or hold the arrows to look all round. On a keyboard: left and right steer, up and down change speed, B raises the binoculars, Q and E turn them, N shows your passage notes.</p><p class="small">Safe Water is created by <b>Seb Harmsworth</b> at <b>Seagulls Can't Fly</b>. The buoys follow IALA Region A, used in UK waters. The places are made up and time is squeezed, so please don't navigate by them. G098, 1.3.1. © Seb Harmsworth.</p></div>
 </main>
 <script>
 // The ten worlds, the name and briefing for each passage, and a true fact after each win. Sources for the facts are in README.md.
@@ -231,6 +231,11 @@ function lookout(p, b, k, t) {
   if (!p.ships.length) return 1; const L = p.sail; let x = b.x, y = b.y, i = k; const v = Math.max(b.v, SPEED * .8);
   for (let u = 0; u < 6.5; u += .25) { let left = v * .25; while (left > 0 && i < L.length) { const d = Math.hypot(L[i][0] - x, L[i][1] - y); if (d <= left) { [x, y] = L[i++]; left -= d; } else { x += (L[i][0] - x) * left / d; y += (L[i][1] - y) * left / d; left = 0; } } for (const o of [0, 8, -8]) if (hits(p, x + o, y, t + u) >= 0 || hits(p, x, y + o, t + u) >= 0) return 0; }
   return 1;
+}
+// "Show me" keeps a better lookout than going or stopping blindly: before she stops, she checks that nothing will run her down where she lies.
+function pilot(p, b, k, t) {
+  if (!p.ships.length || lookout(p, b, k, t)) return 1; const push = drift(p, t), when = power => { let q = b, j = k; for (let u = 0; u < 9; u += .25) { let to; [to, j] = ahead(p.sail, j, q.x, q.y); if (power || q.v > .3) q = step(q, helmFor(q, to, push), power, power || q.v > 2 ? push : [0, 0], .25); if (Math.hypot(q.x - p.home[0], q.y - p.home[1]) < 27) return 99; for (const o of [0, 5, -5]) if (hits(p, q.x + o, q.y, t + u + .25) >= 0 || hits(p, q.x, q.y + o, t + u + .25) >= 0) return u; } return 99; };
+  return when(1) > when(0) ? 1 : 0;
 }
 
 // Marks drawn with their real colours, shapes and topmarks.
@@ -414,7 +419,7 @@ function tick(now) {
   const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; clock += dt; requestAnimationFrame(tick);
   if (msgT < 1e8 && (msgT -= dt) < 0 && $('say').textContent) { $('say').textContent = ''; }
   if (!over && (power || b.v > .3 || c.ships.length && t0)) { t0 += dt; fleet(); }
-  if (auto && !over) { const p = lookout(c, b, along, t0); if (p !== power) engine(p); }
+  if (auto && !over) { const p = pilot(c, b, along, t0); if (p !== power) engine(p); }
   if (hold > 0) hold -= dt; else if (!over && (power || b.v > .3)) {
     const push = drift(c, t0); if (auto) { let to; [to, along] = ahead(c.sail, along, b.x, b.y); helm = helmFor(b, to, push); } else if (!grab) helm = (keys.r ? .8 : 0) - (keys.l ? .8 : 0);
     const old = b; b = step(b, helm, power, power || b.v > 2 ? push : [0, 0], dt); let t = touch(c, b.x, b.y); if ((clear -= dt) < 0 && !t) { const q = hits(c, b.x, b.y, t0); if (q >= 0) t = { what: 'ship', i: q }; } if (Math.hypot(b.x - c.start[0], b.y - c.start[1]) > 90 && fresh) { fresh = false; jot(); }
