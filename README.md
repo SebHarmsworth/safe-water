@@ -24,6 +24,7 @@ You're the skipper. Read the chart, look out over the bow, find the next buoy an
 - 🔭 **Binoculars you can turn.** Look all round, take a bearing, and find the next mark without swinging the boat.
 - 📝 **Passage notes.** Your draught, the height of tide and which way the stream sets, before you leave and whenever you want them. Add the tide to the charted depth, as a real skipper would.
 - 🌫️ **Real conditions.** Tide, wind, fog, ferries, and nights when a buoy is only a flashing light.
+- 🔔 **Sounds of the sea.** Waves, your engine, bell buoys and gulls, each from where it is. One button turns them off.
 - ⚓ **Run aground and you'll be told why.** You lose a star, not the boat.
 - 👀 **Show me** sails any passage for you, if you'd like to see how it's done.
 
@@ -52,6 +53,7 @@ The places are made up and time is squeezed, so please don't navigate by them.
 | Change speed | Stop, Slow, Ahead | Up and down arrows, or W and S |
 | Look closer | Binoculars, or tap the view | B |
 | Name a buoy or landmark | Tap it on the chart | |
+| Sound on or off | Sound on | M |
 
 <div align="center">
 
